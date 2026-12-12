@@ -106,7 +106,7 @@
   .hero h1{font-size:50px;line-height:1.35;font-weight:700}
   .hero .lead{font-size:28px;line-height:1.4;font-weight:700}
   .hero-img{flex:1 1 340px;min-width:0}
-  .hero-img img{width:100%;max-width:400px;margin:0 auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px}
+  .hero-img img{width:100%;max-width:380px;margin:0 auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px}
   .hero-eyebrow{font-size:15px;font-weight:700;letter-spacing:.16em;color:var(--accent)}
   .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 
@@ -117,6 +117,30 @@
   .fact b{font-size:32px}
   .fact span{font-size:16px;color:var(--pale)}
   .fact small{font-size:14px;color:var(--pale2)}
+
+  /* numbers (thành tích bằng con số) */
+  .numbers{padding:40px 0 44px}
+  .numbers .wrap{display:flex;flex-direction:column;gap:26px}
+  .num-head{text-align:center}
+  .num-head h2{font-size:30px;line-height:1.35;font-weight:700}
+  .num-head h2 span{font-size:17px;font-weight:700;letter-spacing:.12em;color:#F2C6C9;margin-left:14px;white-space:nowrap}
+  .num-row{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr))}
+  .num{padding:2px 18px;display:flex;flex-direction:column;gap:6px;border-left:1px solid rgba(255,255,255,.2);min-width:0}
+  .num:first-child{border-left:0;padding-left:0}
+  .num:last-child{padding-right:0}
+  .num .v{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;line-height:1.05;margin-bottom:4px}
+  .num .v b{font-size:44px;font-weight:700;letter-spacing:-.01em}
+  .num .v span{font-size:17px;font-weight:700;color:#F2C6C9}
+  .num-lead .v b{font-size:78px}
+  .num-lead .v span{font-size:30px}
+  .num .ja{font-size:15px;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .num .vi.where{display:flex;flex-direction:column;gap:0;word-break:keep-all}
+  .num .vi{font-size:14px;color:var(--pale);line-height:1.5}
+  .num-note{font-size:13.5px;color:var(--pale2);text-align:center;line-height:1.65}
+  .num-creds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;padding-top:26px;border-top:1px solid rgba(255,255,255,.2)}
+  .num-creds .fact b{font-size:22px}
+  .num-creds .fact span{font-size:14.5px}
+  .num-creds .fact small{font-size:13px}
 
   /* about */
   .about .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
@@ -204,8 +228,23 @@
     .hero .lead{font-size:23px}
     .head h2,.h2{font-size:30px}
     .panel{padding:28px 20px}
+    .numbers{padding:36px 0 36px}
+    .num-head h2{font-size:26px}
+    .num-head h2 span{display:block;margin:2px 0 0;font-size:14px}
+    .num-creds{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+    .num .v b{font-size:38px}
+    .num-lead .v b{font-size:72px}
     form{padding:24px}
     .gallery,.grid{grid-template-columns:1fr}
+  }
+  @media (max-width:1100px){
+    .num-row{grid-template-columns:1.2fr 1fr 1fr;gap:22px 16px}
+    .num,.num:first-child,.num:last-child{border-left:0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.2)}
+    .num-lead,.num-lead:first-child{grid-row:1/3;border-top:0;padding:0 16px 0 0;border-right:1px solid rgba(255,255,255,.2)}
+  }
+  @media (max-width:700px){
+    .num-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .num-lead,.num-lead:first-child{grid-column:1/-1;grid-row:auto;border-right:0;padding:0}
   }
   .zalo-float{position:fixed;right:20px;bottom:84px;z-index:50;display:flex;align-items:center;gap:8px;padding:12px 18px 12px 14px;border-radius:999px;background:#0068FF;color:#fff;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
   .zalo-float:hover{color:#fff;filter:brightness(.93)}
@@ -230,7 +269,7 @@
 
 <main>
 <!-- HERO -->
-<section id="top" class="hero bg-ground" style="padding:80px 0">
+<section id="top" class="hero bg-ground" style="padding:48px 0">
   <div class="wrap">
     <div class="hero-text">
       <p class="hero-eyebrow">BILINGUAL MC ・ JAPANESE – VIETNAMESE INTERPRETER</p>
@@ -248,13 +287,26 @@
   </div>
 </section>
 
-<!-- FACTS -->
-<section class="facts bg-navy">
+<!-- NUMBERS (thành tích bằng con số) -->
+<section id="conso" class="numbers bg-navy" aria-labelledby="conso-title">
   <div class="wrap">
-    <div class="fact"><b>2008〜</b><span>Dẫn chương trình từ năm 2008</span><small lang="ja">2008年より司会活動</small></div>
-    <div class="fact"><b>9 năm</b><span>Học tập &amp; làm việc tại Nhật</span><small lang="ja">日本での留学・就業経験 9年</small></div>
-    <div class="fact"><b>JLPT N1</b><span>Chứng chỉ năng lực tiếng Nhật</span><small lang="ja">日本語能力試験 N1 合格</small></div>
-    <div class="fact"><b>Nhật &amp; Việt</b><span>Sự kiện tại cả hai nước</span><small lang="ja">日越両国での現場経験</small></div>
+    <div class="num-head">
+      <h2 id="conso-title">Thành tích bằng con số<span lang="ja">数字で見る実績</span></h2>
+    </div>
+    <div class="num-row">
+      <div class="num num-lead"><p class="v"><b>50</b><span lang="ja">件</span></p><p class="ja" lang="ja">司会・通訳の実績<wbr>（日本・ベトナム合計）</p><p class="vi">chương trình MC và phiên dịch tại Nhật Bản và Việt Nam</p><p class="vi where" lang="ja"><span>日本（東海地方）2017–2021</span><span>ベトナム 2022–現在</span></p></div>
+      <div class="num"><p class="v"><b>5</b><span lang="ja">年以上</span></p><p class="ja" lang="ja">通訳・人材管理の<wbr>実務経験</p><p class="vi">Hơn 5 năm phiên dịch, quản lý nhân lực tại Nhật</p></div>
+      <div class="num"><p class="v"><b>100</b><span lang="ja">社以上</span></p><p class="ja" lang="ja">日本企業との<wbr>通訳・調整</p><p class="vi">Hơn 100 doanh nghiệp Nhật thuộc nhiều lĩnh vực</p></div>
+      <div class="num"><p class="v"><b>1,000</b><span lang="ja">名以上</span></p><p class="ja" lang="ja">ベトナム人技能実習生を<wbr>直接サポート</p><p class="vi">Hơn 1,000 thực tập sinh Việt Nam trực tiếp hỗ trợ</p></div>
+      <div class="num"><p class="v"><b>2,000</b><span lang="ja">件以上</span></p><p class="ja" lang="ja">企業・現場への<wbr>対応実績</p><p class="vi">Hơn 2,000 lượt đối ứng</p></div>
+    </div>
+    <p class="num-note"><span lang="ja">※ 50件以外の4項目は、日本での実績です（2016年7月〜2021年11月）。愛知県内3拠点（豊田・小牧・岡崎）で、日越通訳と技能実習生の管理を担当しました。</span><br>Bốn số liệu còn lại là thành tích tại Nhật Bản (7/2016 – 11/2021): phụ trách phiên dịch Nhật – Việt và quản lý thực tập sinh tại 3 chi nhánh ở Aichi – Toyota, Komaki, Okazaki.</p>
+    <div class="num-creds">
+      <div class="fact"><b>2008〜</b><span>Dẫn chương trình từ năm 2008</span><small lang="ja">2008年より司会活動</small></div>
+      <div class="fact"><b>9 năm</b><span>Học tập &amp; làm việc tại Nhật</span><small lang="ja">日本での留学・就業経験 9年</small></div>
+      <div class="fact"><b>JLPT N1</b><span>Chứng chỉ năng lực tiếng Nhật</span><small lang="ja">日本語能力試験 N1 合格</small></div>
+      <div class="fact"><b>Nhật &amp; Việt</b><span>Sự kiện tại cả hai nước</span><small lang="ja">日越両国での現場経験</small></div>
+    </div>
   </div>
 </section>
 
